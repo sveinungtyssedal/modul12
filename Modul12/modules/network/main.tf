@@ -18,6 +18,15 @@ resource "azurerm_subnet" "this" {
   address_prefixes     = var.subnet_address_prefix
 }
 
+resource "azurerm_subnet" "app" {
+  name                 = "${var.name_prefix}-app-snet"
+  resource_group_name  = var.resource_group_name
+  virtual_network_name = azurerm_virtual_network.this.name
+  address_prefixes     = var.subnet_address_prefix
+  service_endpoints    = var.service_endpoints
+}
+
+
 # Fra network-v1.1.0. Testen subnettene_har_riktig_cidr sjekker også denne.
 
 

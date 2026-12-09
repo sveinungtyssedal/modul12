@@ -50,3 +50,10 @@ variable "ssh_source_prefix" {
   type        = string
   default     = "VirtualNetwork"
 }
+
+
+variable "service_endpoints" {
+  description = "Service endpoints for app-subnettet"
+  type        = list(string)
+  default     = []
+}
