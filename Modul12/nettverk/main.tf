@@ -29,11 +29,12 @@ module "network" {
   #   git::https://github.com/<org>/<repo>.git   repoet som klones
   #   //modules/network                          mappa i repoet
   #   ?ref=network-v1.2.0                        taggen
-  #source = "git::https://github.com/tyssedalorg/hurtigsl-p2.git//modules/network?ref=network-v1.2.0"
-  source              = "../modules/network"
+  source = "git::https://github.com/sveinungtyssedal/modul12.git//Modul12/modules/network?ref=network-v1.3.1"
+  #source              = "../modules/network"
   name_prefix         = local.name_prefix
   location            = var.location
   resource_group_name = azurerm_resource_group.nettverk.name
   tags                = local.common_tags
+  service_endpoints   = ["Microsoft.Storage"]
 }
 
